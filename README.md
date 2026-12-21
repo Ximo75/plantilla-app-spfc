@@ -2,8 +2,9 @@
 
 Plantilla del Taller de IA de la Sociedad Peruana de Farmacia Clínica (Lima, 2027).
 
-**El curso, con todos los prompts listos para copiar: https://spfc-apps.github.io/taller-ia/**
-**Galería de apps de la SPFC y foro de ayuda: https://github.com/spfc-apps/galeria-apps**
+- **El curso, con todos los prompts listos para copiar:** https://spfc-apps.github.io/taller-ia/
+- **Galería de apps de la SPFC y foro de ayuda:** https://github.com/spfc-apps/galeria-apps
+
 Docker + PostgreSQL + FastAPI + Vite/React, lista para trabajar con una IA de terminal y GitHub.
 
 > Ejemplo docente con pacientes inventados. No validado para uso clínico.
@@ -12,7 +13,7 @@ Docker + PostgreSQL + FastAPI + Vite/React, lista para trabajar con una IA de te
 
 | Dónde | Cómo |
 |---|---|
-| En la nube (cualquier portátil) | En GitHub: botón **Code → Codespaces → Create codespace on main**. Arranca sola. |
+| En la nube (cualquier portátil) | En GitHub: botón **Code → Codespaces → Create codespace on main**. En unos 5 minutos arranca sola. Si VS Code pregunta si confía en la carpeta, pulse «Confiar». |
 | En su portátil (16 GB de RAM o más, Docker Desktop) | `docker compose up -d` |
 
 - Pantalla: http://localhost:5173 (en Codespaces se abre sola, pestaña «Puertos»).
