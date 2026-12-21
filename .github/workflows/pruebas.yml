@@ -1,0 +1,24 @@
+name: Pruebas
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arrancar la aplicación
+        run: |
+          cp .env.example .env
+          docker compose up -d --build --wait
+      - name: Pruebas de la API (con PostgreSQL real)
+        run: docker compose exec -T api pytest -q
+      - name: Pruebas de la pantalla
+        run: docker compose exec -T web npm test
+      - name: Compilar la pantalla
+        run: docker compose exec -T web npm run build
+      - name: Registro si algo falla
+        if: failure()
+        run: docker compose logs --tail=80

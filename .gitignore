@@ -1,0 +1,13 @@
+.env
+*.env.local
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+.venv/
+.DS_Store
+# Datos reales: nunca en el repositorio
+datos_reales/
+*.xlsx
+*.csv

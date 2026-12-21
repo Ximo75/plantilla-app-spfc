@@ -1,0 +1,14 @@
+:root { --verde: #0F6E56; --tinta: #1d2a26; --linea: #d7e6df; font-family: Inter, system-ui, sans-serif; font-size: 15px; color: var(--tinta); }
+body { margin: 0; background: #f3f6f5; }
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+h1 { color: var(--verde); margin: 0; }
+.aviso { color: #8a5a00; margin-top: 4px; }
+.tarjeta { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 16px 20px; margin-top: 16px; }
+.tarjeta h2 { margin-top: 0; font-size: 1.1rem; color: var(--verde); }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+label { display: grid; gap: 4px; font-size: .9rem; }
+input, select { padding: 8px; border: 1px solid var(--linea); border-radius: 8px; font: inherit; }
+button { background: var(--verde); color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; font: inherit; cursor: pointer; }
+.error { color: #b42318; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--linea); }
