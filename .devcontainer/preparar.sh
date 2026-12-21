@@ -7,5 +7,5 @@ curl -fsSL https://opencode.ai/install | bash || echo "AVISO: no se pudo instala
 # Claude Code (necesita plan de pago de Claude) — https://claude.com/claude-code
 npm install -g @anthropic-ai/claude-code || echo "AVISO: no se pudo instalar Claude Code"
 # Navegador sin pantalla para que la IA compruebe la aplicación (Playwright)
-npx -y playwright@1.49.1 install --with-deps chromium || echo "AVISO: no se pudo instalar Chromium"
+npx -y -p @playwright/mcp@0.0.88 playwright install --with-deps chromium || echo "AVISO: no se pudo instalar Chromium"
 echo "Listo. Escriba: opencode   (o claude, si tiene plan de pago)"

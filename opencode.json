@@ -4,11 +4,28 @@
     "servers": {
       "mi_app": {
         "type": "local",
-        "command": ["docker", "compose", "exec", "-T", "api", "python", "-m", "app.mcp_servidor"]
+        "command": [
+          "docker",
+          "compose",
+          "exec",
+          "-T",
+          "api",
+          "python",
+          "-m",
+          "app.mcp_servidor"
+        ]
       },
       "navegador": {
         "type": "local",
-        "command": ["npx", "-y", "@playwright/mcp@latest"]
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp@0.0.88",
+          "--browser",
+          "chromium",
+          "--headless",
+          "--isolated"
+        ]
       }
     }
   }
