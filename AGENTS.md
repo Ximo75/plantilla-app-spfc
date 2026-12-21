@@ -12,6 +12,11 @@ la persona es farmacéutica, no programadora.
 - **Nunca** `docker compose down -v` (borra la base de datos) sin que la persona lo pida con esas palabras.
 - La pantalla llama a `/api/...` en el mismo origen; Vite lo pasa a la API. Nunca `http://localhost:8000` en el código de la pantalla.
 - Tablas: se crean en `api/app/db.py` con `CREATE TABLE IF NOT EXISTS`. Para cambiar una tabla existente, `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`.
+- **Herramientas compartidas** (`api/app/herramientas.py`): una sola lista que usan el servidor MCP y el asistente. Una herramienta nueva se añade ahí (función + entrada en `CATALOGO` + `FUNCIONES`) y la prueba `test_catalogo_y_funciones_coinciden` vigila que no se descuadren.
+- **Servidor MCP `mi_app`** (`api/app/mcp_servidor.py`): usted puede leer TODAS las tablas con `listar_tablas`, `describir_tabla` y `consultar_sql` (sólo lectura). Úselo para comprobar lo que guarda la aplicación en vez de suponerlo.
+- **Asistente** (`api/app/asistente.py` y `web/src/Asistente.jsx`): un LLM por API compatible con OpenAI (OpenRouter gratis por defecto, Ollama local u otro), configurado en `.env` (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`).
+- **Fuentes públicas** (`api/app/fuentes.py`): PubMed, openFDA (ficha y FAERS), ClinicalTrials.gov y RxNorm, sin clave. Sólo se les envían nombres de fármacos o enfermedades, nunca datos de pacientes.
+- **Web y móvil**: la misma app se ve en el ordenador y en el teléfono (diseño adaptable, `@media (max-width: 600px)`) y se instala en el móvil como PWA (`web/public/manifest.webmanifest` y `sw.js`). Toda pantalla nueva se comprueba también a 390 px de ancho. El service worker nunca guarda respuestas de `/api`.
 
 ## Datos y secretos (innegociable)
 
@@ -28,7 +33,7 @@ Cada cambio, por pequeño que sea, sigue este ciclo. Use `gh` (GitHub CLI):
 2. **Rama**: `git switch main && git pull && git switch -c tipo/NN-descripcion-corta` (tipo: `feat`, `fix`, `docs`).
 3. **Cambio + prueba**: escriba o actualice la prueba primero, luego el código.
 4. **Comprobar** (las tres cosas, en este orden):
-   - pruebas: `docker compose exec -T api pytest -q` y `docker compose run --rm web npm test`;
+   - pruebas: `docker compose exec -T api pytest -q` y `docker compose exec -T web npm test`;
    - que la API responde: `curl -s http://localhost:8000/api/salud`;
    - **que la pantalla funciona**: abra http://localhost:5173 con la herramienta de navegador (MCP `navegador`), haga lo que haría la persona y mire el resultado. Si no tiene navegador, dígalo: no dé por probado lo que no ha visto.
 5. **Commit** en español, estilo Conventional Commits: `feat(clcr): el cálculo se guarda con la fecha`. Añada ficheros por su nombre (`git add ruta`), nunca `git add -A` ni `git add .`.

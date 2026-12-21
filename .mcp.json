@@ -1,5 +1,10 @@
 {
   "mcpServers": {
+    "mi_app": {
+      "type": "stdio",
+      "command": "docker",
+      "args": ["compose", "exec", "-T", "api", "python", "-m", "app.mcp_servidor"]
+    },
     "navegador": {
       "type": "stdio",
       "command": "npx",

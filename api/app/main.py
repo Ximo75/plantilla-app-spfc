@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from .asistente import router as router_asistente
 from .calculos import cockcroft_gault
 from .db import conectar, crear_tablas
 
@@ -15,6 +16,7 @@ async def ciclo_de_vida(app: FastAPI):
 
 
 app = FastAPI(title="Mi aplicación SPFC", lifespan=ciclo_de_vida)
+app.include_router(router_asistente)
 
 
 class EntradaClCr(BaseModel):
