@@ -1,6 +1,9 @@
 # Mi aplicación SPFC
 
 Plantilla del Taller de IA de la Sociedad Peruana de Farmacia Clínica (Lima, 2027).
+
+**El curso, con todos los prompts listos para copiar: https://spfc-apps.github.io/taller-ia/**
+**Galería de apps de la SPFC y foro de ayuda: https://github.com/spfc-apps/galeria-apps**
 Docker + PostgreSQL + FastAPI + Vite/React, lista para trabajar con una IA de terminal y GitHub.
 
 > Ejemplo docente con pacientes inventados. No validado para uso clínico.
