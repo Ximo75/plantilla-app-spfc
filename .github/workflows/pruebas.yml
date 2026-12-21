@@ -19,6 +19,18 @@ jobs:
         run: docker compose exec -T web npm test
       - name: Compilar la pantalla
         run: docker compose exec -T web npm run build
+      - name: Prueba en el navegador (ordenador y móvil)
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - name: Capturas si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-del-navegador
+          path: e2e/test-results/
       - name: Registro si algo falla
         if: failure()
         run: docker compose logs --tail=80

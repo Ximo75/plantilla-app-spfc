@@ -11,3 +11,5 @@ dist/
 datos_reales/
 *.xlsx
 *.csv
+test-results/
+playwright-report/
