@@ -13,3 +13,5 @@ datos_reales/
 *.csv
 test-results/
 playwright-report/
+# Capturas y registros del MCP de navegador
+.playwright-mcp/
