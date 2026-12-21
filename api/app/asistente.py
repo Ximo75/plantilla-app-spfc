@@ -12,7 +12,23 @@ import httpx
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
+import re
+
 from .herramientas import CATALOGO, FUNCIONES
+
+TABLAS = {"listar_tablas", "describir_tabla", "consultar_sql"}
+# Palabras que piden una fuente externa. Si la pregunta no las trae, el modelo sólo recibe las herramientas
+# de las tablas: menos tokens, respuestas más rápidas y menos peticiones gastadas (OpenRouter gratis: 50 al día).
+_PIDE_FUENTES = re.compile(
+    r"pubmed|art[ií]culo|bibliograf|evidencia|estudio|ensayo|clinicaltrials|ficha|fda|etiqueta|label|"
+    r"adversa|reacci[oó]n|faers|notificaci|rxnorm|rxcui|interacci|fuente", re.IGNORECASE)
+
+
+def herramientas_para(pregunta: str) -> list[dict]:
+    """Las herramientas que se envían al modelo según lo que se pregunta."""
+    if _PIDE_FUENTES.search(pregunta or ""):
+        return CATALOGO
+    return [c for c in CATALOGO if c["function"]["name"] in TABLAS]
 
 router = APIRouter()
 
@@ -52,11 +68,13 @@ def preguntar(p: Peticion):
     if not clave and "openrouter.ai" in base:
         raise HTTPException(503, "Falta LLM_API_KEY en el fichero .env (clave gratuita de openrouter.ai).")
     mensajes = [{"role": "system", "content": SISTEMA}] + [m.model_dump() for m in p.mensajes]
+    ultima = next((m.content for m in reversed(p.mensajes) if m.role == "user"), "")
+    catalogo = herramientas_para(ultima)
     usadas = []
     for _ in range(6):  # como mucho 6 rondas de herramientas
         r = httpx.post(f"{base}/chat/completions", timeout=120,
                        headers={"Authorization": f"Bearer {clave}"} if clave else {},
-                       json={"model": modelo, "messages": mensajes, "tools": CATALOGO})
+                       json={"model": modelo, "messages": mensajes, "tools": catalogo})
         if r.status_code != 200:
             raise HTTPException(502, f"El proveedor del modelo respondió {r.status_code}: {r.text[:300]}")
         msg = r.json()["choices"][0]["message"]
