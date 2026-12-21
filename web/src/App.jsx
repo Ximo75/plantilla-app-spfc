@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { formatoClCr } from './formato.js'
+import Asistente from './Asistente.jsx'
 
 const VACIO = { paciente: '', edad: '', peso_kg: '', creatinina_mg_dl: '', sexo: 'H' }
 
@@ -64,7 +65,7 @@ export default function App() {
         {filas === null && !error && <p>Cargando…</p>}
         {filas && filas.length === 0 && <p>Todavía no hay cálculos.</p>}
         {filas && filas.length > 0 && (
-          <table>
+          <div className="tabla-scroll"><table>
             <thead><tr><th>Paciente</th><th>Edad</th><th>Peso</th><th>Cr</th><th>Sexo</th><th>ClCr</th></tr></thead>
             <tbody>
               {filas.map((f) => (
@@ -74,9 +75,10 @@ export default function App() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </section>
+      <Asistente />
     </main>
   )
 }

@@ -2,6 +2,10 @@
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "servers": {
+      "mi_app": {
+        "type": "local",
+        "command": ["docker", "compose", "exec", "-T", "api", "python", "-m", "app.mcp_servidor"]
+      },
       "navegador": {
         "type": "local",
         "command": ["npx", "-y", "@playwright/mcp@latest"]
