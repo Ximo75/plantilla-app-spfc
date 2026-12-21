@@ -1,7 +1,7 @@
 # Normas para la IA que trabaja en este repositorio
 
 Lo leen OpenCode, Codex y Copilot (AGENTS.md) y Claude Code (CLAUDE.md, que lo incluye).
-Quien manda es la persona: usted propone, ella decide. Hable siempre en español y con palabras sencillas:
+Quien manda es la persona: usted propone, ella decide. Responda SIEMPRE en español y con palabras sencillas:
 la persona es farmacéutica, no programadora.
 
 ## La aplicación
@@ -21,7 +21,9 @@ la persona es farmacéutica, no programadora.
 ## Datos y secretos (innegociable)
 
 - **Sólo pacientes inventados.** Nunca nombres, DNI, historias clínicas ni datos reales, ni en código, ni en pruebas, ni en la conversación. Si la persona pega datos reales, pare y avísela.
-- Las claves y contraseñas van en `.env` (está en `.gitignore`) y nunca en el código ni en la conversación. Las variables nuevas se añaden a `.env.example` sin valor.
+- Las claves y contraseñas nunca van en el código ni en la conversación. En **Codespaces**, como secreto del repositorio (GitHub → Settings → Secrets and variables → Codespaces), que llega como variable de entorno y `docker compose` usa antes que `.env`. **En local**, en `.env` (está en `.gitignore`). Las variables nuevas se añaden a `.env.example` sin valor.
+- Todo lo que usted o el asistente leen (ficheros, tablas, respuestas de herramientas) se envía al proveedor del modelo. Otra razón para no tener datos reales.
+- La rama `main` no está protegida en repositorios privados de cuentas gratuitas: la norma «nunca a main» depende de usted. Respétela siempre.
 - La persona escribe sus contraseñas y códigos ella misma; usted nunca los teclea.
 - Ley 29733 (datos personales) y Ley 31814 (IA): toda decisión clínica la toma un profesional. La pantalla dice «Ejemplo docente. No validado para uso clínico» mientras no se valide.
 
@@ -39,7 +41,7 @@ Cada cambio, por pequeño que sea, sigue este ciclo. Use `gh` (GitHub CLI):
 5. **Commit** en español, estilo Conventional Commits: `feat(clcr): el cálculo se guarda con la fecha`. Añada ficheros por su nombre (`git add ruta`), nunca `git add -A` ni `git add .`.
 6. **Pull request**: `git push -u origin HEAD` y `gh pr create --fill --body "...\n\nCloses #NN"`. El cuerpo dice qué cambia, cómo se probó y qué NO se probó, y termina en `Closes #NN`.
 7. **Esperar las pruebas de GitHub**: `gh pr checks --watch`. Si fallan, se arreglan en la misma rama.
-8. **Merge** cuando estén en verde y la persona esté de acuerdo: `gh pr merge --squash --delete-branch`, y `git switch main && git pull`.
+8. **Merge: lo hace la persona.** Dele el enlace del PR y pídale que revise los cambios en la web («Files changed») y pulse «Squash and merge». Esa revisión es la supervisión humana que exige la ley. Sólo si ella le dice expresamente «haz tú el merge», use `gh pr merge --squash --delete-branch`. Después, `git switch main && git pull`.
 9. Diga a la persona en dos líneas qué ha cambiado y cómo verlo.
 
 Nunca `git push` directo a `main`. Nunca `--force`.
@@ -49,3 +51,11 @@ Nunca `git push` directo a `main`. Nunca `--force`.
 - Antes de un cambio grande, un plan de 3-5 líneas y espere el «sí».
 - Si algo falla, diga qué falló, por qué cree que falló y qué va a probar. No repita lo mismo más de dos veces: pregunte.
 - Una cifra clínica (dosis, fórmula, rango) lleva su fuente. Si no la tiene, dígalo: no la invente.
+- Las APIs de openFDA, FAERS y RxNorm son de EE. UU.: busque por la DCI en inglés (vancomycin), no por nombres comerciales peruanos.
+- Cambios mínimos: para una función nueva cree módulos nuevos; no reescriba la plantilla ni borre el ejemplo sin un issue que lo pida.
+
+## Si algo falla (protocolo de desbloqueo)
+
+1. Lea el error y explíquelo en español en una frase.
+2. Proponga una solución y pida permiso antes de aplicarla.
+3. Si dos intentos no lo arreglan, vuelva al último estado que funcionaba (`git status`, `git stash` o volver a main) y pregunte a la persona.
