@@ -41,3 +41,15 @@ def test_servidor_mcp_registra_todas_las_herramientas():
     from app.mcp_servidor import mcp
     nombres = {t.name for t in asyncio.run(mcp.list_tools())}
     assert nombres == set(FUNCIONES)
+
+
+def test_solo_tablas_si_no_se_piden_fuentes():
+    from app.asistente import herramientas_para
+    nombres = {c["function"]["name"] for c in herramientas_para("¿Cuántos pacientes tienen el ClCr bajo 30?")}
+    assert nombres == {"listar_tablas", "describir_tabla", "consultar_sql"}
+
+
+def test_todas_si_se_pide_una_fuente():
+    from app.asistente import herramientas_para
+    assert len(herramientas_para("Busca en PubMed artículos de vancomicina")) == len(FUNCIONES)
+    assert len(herramientas_para("reacciones adversas de vancomycin")) == len(FUNCIONES)
