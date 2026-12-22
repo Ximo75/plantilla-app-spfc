@@ -21,7 +21,9 @@ TABLAS = {"listar_tablas", "describir_tabla", "consultar_sql"}
 # de las tablas: menos tokens, respuestas más rápidas y menos peticiones gastadas (OpenRouter gratis: 50 al día).
 _PIDE_FUENTES = re.compile(
     r"pubmed|art[ií]culo|bibliograf|evidencia|estudio|ensayo|clinicaltrials|ficha|fda|etiqueta|label|"
-    r"adversa|reacci[oó]n|faers|notificaci|rxnorm|rxcui|interacci|fuente", re.IGNORECASE)
+    r"adversa|reacci[oó]n|faers|notificaci|rxnorm|rxcui|interacci|fuente|\bram\b|efectos? (secundari|indesead)|"
+    r"toxicidad|seguridad del|prospecto|literatura|papers?\b|ensayos? (en curso|cl[ií]nico)|revisi[oó]n sistem|metan[aá]lisis|"
+    r"gu[ií]a cl[ií]nica|dosis (habitual|recomendada)|nombre normalizado|clase atc", re.IGNORECASE)
 
 
 def herramientas_para(pregunta: str) -> list[dict]:

@@ -53,3 +53,17 @@ def test_todas_si_se_pide_una_fuente():
     from app.asistente import herramientas_para
     assert len(herramientas_para("Busca en PubMed artículos de vancomicina")) == len(FUNCIONES)
     assert len(herramientas_para("reacciones adversas de vancomycin")) == len(FUNCIONES)
+
+
+def test_sinonimos_de_fuentes_activan_el_catalogo_completo():
+    from app.asistente import herramientas_para
+    for q in ["¿Qué RAM se han descrito con amiodarona?", "efectos secundarios de metformina",
+              "¿Qué dice el prospecto del ibuprofeno?", "busca literatura sobre vancomicina AUC",
+              "ensayos en curso con tafenoquina", "¿hay un metanálisis de primaquina?"]:
+        assert len(herramientas_para(q)) == len(FUNCIONES), q
+
+
+def test_ram_no_se_confunde_con_otras_palabras():
+    from app.asistente import herramientas_para
+    nombres = {c["function"]["name"] for c in herramientas_para("¿Cuántos registros hay en la tabla programa?")}
+    assert nombres == {"listar_tablas", "describir_tabla", "consultar_sql"}
